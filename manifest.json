@@ -11,6 +11,9 @@
     ],
     "host_permissions": [
         "https://www.udemy.com/*",
+        "https://www.youtube.com/*",
+        "https://www.youtube.com/api/timedtext*",
+        "https://youtubetranscript.video/*",
         "https://generativelanguage.googleapis.com/*"
     ],
     "action": {

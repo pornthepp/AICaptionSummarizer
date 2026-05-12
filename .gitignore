@@ -1,0 +1,24 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Node artifacts
+node_modules/
+coverage/
+
+# Python artifacts from local cleanup/debug scripts
+__pycache__/
+*.pyc
+
+# Local secrets or unpacked build outputs
+.env
+.env.*
+dist/
+build/
