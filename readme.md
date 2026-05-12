@@ -4,7 +4,7 @@ Chrome extension for extracting captions from Udemy and YouTube videos, then tur
 
 ## Screenshot
 
-![Caption Summarizer AI side panel](https://img2.pic.in.th/Screenshot-2026-05-12-174245.md.png)
+![Caption Summarizer AI side panel](https://img1.pic.in.th/images/8d5f5bf1-d78d-452c-834f-6213affe768a.png)
 
 ## Features
 
