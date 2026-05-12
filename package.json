@@ -1,0 +1,19 @@
+{
+  "name": "caption-summarizer-ai-extension",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Chrome extension for extracting Udemy and YouTube captions and generating AI Markdown summaries.",
+  "scripts": {
+    "test": "node tests/sidepanel-utils.test.js",
+    "check": "node --check sidepanel.js && node --check sidepanel-utils.js && node -e \"JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')); console.log('manifest json valid')\""
+  },
+  "keywords": [
+    "chrome-extension",
+    "youtube",
+    "udemy",
+    "transcript",
+    "summarizer"
+  ],
+  "license": "UNLICENSED",
+  "devDependencies": {}
+}

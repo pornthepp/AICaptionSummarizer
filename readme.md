@@ -1,45 +1,121 @@
-# Udemy AI Summarizer (Gemini)
-<img width="1829" height="853" alt="image" src="https://github.com/user-attachments/assets/58484394-3960-406a-ac3f-e0f0cebd49a5" />
+# Caption Summarizer AI
 
-ส่วนขยาย Chrome สำหรับช่วยสรุปเนื้อหาคอร์สเรียน Udemy ด้วย AI (Gemini)
-เวอร์ชัน: 1.2
+Chrome extension for extracting captions from Udemy and YouTube videos, then turning them into structured Markdown study notes with an AI provider.
 
-## ความสามารถหลัก (Features)
+## Screenshot
 
-*   **ดึงคำบรรยายอัตโนมัติ (Auto Transcript Extraction):** ดึงคำบรรยาย (Subtitle) ภาษาอังกฤษจากวิดีโอ Udemy โดยอัตโนมัติ พร้อมระบบช่วยเปิดแผง Transcript หากหาไม่เจอ
-*   **สรุปเนื้อหาด้วย AI (AI Summarization):** ใช้ Google Gemini เพื่อสรุปใจความสำคัญของบทเรียนเป็นภาษาไทยที่เข้าใจง่าย
-*   **รองรับ Markdown & Code Blocks:** แสดงผลสรุปในรูปแบบ Markdown ที่สวยงาม และหากบทเรียนมีโค้ดตัวอย่าง จะแสดงใน Code Block ที่อ่านง่าย
-*   **Copy Code ได้ทันที:** มีปุ่ม Copy เฉพาะจุดสำหรับแต่ละ Code Block เพื่อนำไปใช้งานต่อใน Editor ได้สะดวก
-*   **View Fullpage Preview:** สามารถเปิดดูสรุปแบบเต็มหน้าจอใน Tab ใหม่ พร้อมดีไซน์ Dark Mode ที่สวยงาม สบายตา และรองรับการสั่งพิมพ์ (Print)
-*   **ปรับแต่งได้ (Customizable):** สามารถตั้งค่า Gemini API Key และเลือกรุ่นโมเดล (เช่น gemini-1.5-flash) ได้เองผ่านหน้าตั้งค่า
+![Caption Summarizer AI side panel](https://img2.pic.in.th/Screenshot-2026-05-12-174245.md.png)
 
-## การติดตั้ง (Installation)
+## Features
 
-1.  ดาวน์โหลดหรือ Clone โปรเจ็คนี้ลงในเครื่องคอมพิวเตอร์
-2.  เปิด Google Chrome และไปที่ `chrome://extensions/`
-3.  เปิดใช้งาน **Developer mode** (มุมขวาบน)
-4.  คลิก **Load unpacked** และเลือกโฟลเดอร์ของโปรเจ็คนี้
+- Extracts visible Udemy transcript text from course video pages.
+- Extracts YouTube captions through multiple fallbacks:
+  - YouTube page caption tracks.
+  - YouTube `timedtext` endpoint.
+  - YouTube transcript panel endpoint.
+  - Link-based transcript fallback through `youtubetranscript.video`.
+- Generates Markdown summaries from transcript text.
+- Supports multiple AI providers:
+  - Google Gemini
+  - OpenRouter
+  - Groq
+  - OpenAI
+  - Anthropic
+- Lets you choose the summary output language.
+- Copies transcript/summary text and exports Markdown files.
+- Uses a side panel UI with no build step.
 
-## วิธีใช้งาน (Usage)
+## Installation
 
-1.  เข้าเว็บไซต์ [Udemy](https://www.udemy.com/) และเปิดคอร์สเรียนที่ต้องการ (ต้องเป็นหน้าที่มีวิดีโอ)
-2.  คลิกที่ไอคอน Extension เพื่อเปิด Side Panel
-3.  **ตั้งค่าครั้งแรก:** คลิกปุ่ม Settings (รูปเฟือง) ใส่ **Gemini API Key** และกด Save
-4.  **การสรุปเนื้อหา:**
-    *   คลิกปุ่ม **Summarize Lecture**
-    *   รอสักครู่ ระบบจะดึงคำบรรยายและให้ AI สรุปออกมา
-    *   คุณสามารถเลือก **Copy to Clipboard** หรือคลิก **View Fullpage** เพื่อดูหน้าจอใหญ่ได้
+1. Clone or download this repository.
+2. Open Chrome and go to `chrome://extensions`.
+3. Enable `Developer mode`.
+4. Click `Load unpacked`.
+5. Select this project folder.
+6. Pin or open the extension from the Chrome toolbar.
 
-## โครงสร้างไฟล์ (File Structure)
+## Usage
 
-*   `manifest.json`: ไฟล์กำหนดค่าหลักของ Extension (V3)
-*   `sidepanel.html/js/css`: ส่วนแสดงผลและ Logic หลักของเครื่องมือ
-*   `config.json`: ไฟล์เก็บค่าตั้งค่าเริ่มต้น เช่น System Prompt และโมเดลที่ใช้
-*   `background.js`: Service worker สำหรับจัดการเหตุการณ์เบื้องหลังของ Chrome
+1. Open a Udemy lecture page or a YouTube video page.
+2. Open the extension side panel.
+3. Choose `Udemy` or `YouTube`.
+4. Open settings and save your AI provider API key and model name.
+5. Select the output language.
+6. Click `Generate` to summarize the current video transcript.
+7. Click `Subtitles` to fetch and display the raw transcript without summarizing.
 
-## หมายเหตุ
+## AI Provider Setup
 
-*   ต้องใช้งานกับวิดีโอที่มีคำบรรยาย (Subtitle/Transcript) เท่านั้น
-*   API Key สามารถขอได้ฟรีที่ [Google AI Studio](https://aistudio.google.com/)
+The extension stores settings in `chrome.storage.sync`.
 
+Required settings:
 
+- API provider
+- API key
+- Model name
+- Summary language
+
+API keys are stored by Chrome extension storage on the local browser profile. Do not commit secrets into this repository.
+
+## YouTube Transcript Fallbacks
+
+Some YouTube videos return `HTTP 200` with an empty caption body from the normal caption endpoint. This extension tries several strategies before failing:
+
+1. Read caption tracks from the active YouTube page.
+2. Fetch captions in JSON3 and XML formats.
+3. Fetch captions inside the YouTube tab context.
+4. Read YouTube transcript panel data.
+5. Use a link-based transcript API fallback.
+
+The final external fallback can intermittently return `502`, so the extension retries before reporting failure.
+
+## Project Structure
+
+| Path | Purpose |
+| --- | --- |
+| `manifest.json` | Chrome Manifest V3 configuration and permissions. |
+| `background.js` | Service worker for side panel behavior. |
+| `sidepanel.html` | Side panel markup. |
+| `sidepanel.css` | Side panel styles. |
+| `sidepanel.js` | Main extension logic, transcript extraction, AI calls, UI state. |
+| `sidepanel-utils.js` | Testable helpers for languages, filenames, YouTube parsing, transcript fallbacks. |
+| `systemprompt.txt` | Default summarization prompt. |
+| `config.json` | Minimal runtime config loaded by the side panel. |
+| `tests/sidepanel-utils.test.js` | Node-based helper tests. |
+| `icons/` | Extension icons. |
+| `PROJECT-CONTEXT.md` | Maintainer context and work history. |
+
+## Development
+
+No build step is required.
+
+Run tests:
+
+```bash
+npm test
+```
+
+Run syntax checks:
+
+```bash
+npm run check
+```
+
+Equivalent direct commands:
+
+```bash
+node tests/sidepanel-utils.test.js
+node --check sidepanel.js
+node --check sidepanel-utils.js
+```
+
+## Notes
+
+- YouTube transcript extraction depends on unofficial endpoints and page internals. These can change without notice.
+- Udemy transcript extraction depends on Udemy's current DOM structure.
+- The external transcript fallback is used only after local YouTube methods fail.
+- This project is a browser extension, not a hosted web service.
+
+## License
+
+No license has been selected yet. Add a license before publishing if you want to define reuse permissions.
